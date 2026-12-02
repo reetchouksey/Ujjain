@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F6F8FB;
+    color: #0B1F2A;
+    overflow-x: hidden;
+    font-size: 1.125rem; /* 18px body scale per specs */
+    line-height: 1.7;    /* min 1.7 for Devanagari body readability */
+    letter-spacing: 0;   /* never negative for Devanagari */
+  }
+
+  /* Devanagari Headings: Sufficient line-height to avoid matra collisions */
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  .font-hindi-heading {
+    font-family: 'Noto Sans Devanagari', 'Tiro Devanagari Hindi', sans-serif;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  .font-hindi-body {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    line-height: 1.7;
+    letter-spacing: 0;
+  }
+
+  .font-en-heading {
+    font-family: 'Plus Jakarta Sans', 'Playfair Display', sans-serif;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .font-en-body {
+    font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+    line-height: 1.6;
+  }
+
+  /* Accessibility focus styles */
+  :focus-visible {
+    outline: 2px solid #F7B500;
+    outline-offset: 2px;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A1F2B;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #0C5566;
+    border-radius: 4px;
+    border: 2px solid #0A1F2B;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #0F766E;
+  }
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Pulse animation for map red zone */
+@keyframes pulseZone {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.15;
+  }
+}
+
+.animate-zone-pulse {
+  animation: pulseZone 3s ease-in-out infinite;
+}
+
+/* Google Translate Clean Styling Overrides */
+.goog-te-banner-frame.skiptranslate,
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-l4eHX-hSRGPd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+}
+body {
+  top: 0px !important;
+  position: static !important;
+}
+.goog-tooltip,
+.goog-tooltip:hover,
+#goog-gt-tt,
+.VIpgJd-yAWNEb-L7lbkb {
+  display: none !important;
+}
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+.skiptranslate > iframe {
+  display: none !important;
+}
+@keyframes dashRoute {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-route {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: dashRoute 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
